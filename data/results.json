@@ -1,0 +1,172 @@
+{
+  "scanned": 301,
+  "scan_time": "2026-02-18T23:49:07.026321",
+  "golden_crosses": [
+    {
+      "ticker": "POWERGRID.NS",
+      "close": 300.55,
+      "ema50": 273.2,
+      "ema200": 272.34,
+      "signal_date": "2026-02-18",
+      "type": "Golden Cross \ud83d\udfe1"
+    },
+    {
+      "ticker": "DRREDDY.NS",
+      "close": 1280.3,
+      "ema50": 1243.14,
+      "ema200": 1239.84,
+      "signal_date": "2026-02-18",
+      "type": "Golden Cross \ud83d\udfe1"
+    },
+    {
+      "ticker": "APOLLOHOSP.NS",
+      "close": 7647.5,
+      "ema50": 7231.79,
+      "ema200": 7208.58,
+      "signal_date": "2026-02-18",
+      "type": "Golden Cross \ud83d\udfe1"
+    },
+    {
+      "ticker": "PFC.NS",
+      "close": 420.45,
+      "ema50": 384.76,
+      "ema200": 382.65,
+      "signal_date": "2026-02-18",
+      "type": "Golden Cross \ud83d\udfe1"
+    },
+    {
+      "ticker": "BLUESTARCO.NS",
+      "close": 2016.7,
+      "ema50": 1844.94,
+      "ema200": 1829.82,
+      "signal_date": "2026-02-18",
+      "type": "Golden Cross \ud83d\udfe1"
+    },
+    {
+      "ticker": "UNITDSPR.NS",
+      "close": 1424.6,
+      "ema50": 1380.34,
+      "ema200": 1377.19,
+      "signal_date": "2026-02-18",
+      "type": "Golden Cross \ud83d\udfe1"
+    },
+    {
+      "ticker": "AARTIIND.NS",
+      "close": 460.15,
+      "ema50": 400.65,
+      "ema200": 397.47,
+      "signal_date": "2026-02-18",
+      "type": "Golden Cross \ud83d\udfe1"
+    }
+  ],
+  "death_crosses": [
+    {
+      "ticker": "INFY.NS",
+      "close": 1373.7,
+      "ema50": 1552.4,
+      "ema200": 1563.19,
+      "signal_date": "2026-02-18",
+      "type": "Death Cross \ud83d\udc80"
+    },
+    {
+      "ticker": "DIVISLAB.NS",
+      "close": 6283.5,
+      "ema50": 6256.4,
+      "ema200": 6262.59,
+      "signal_date": "2026-02-18",
+      "type": "Death Cross \ud83d\udc80"
+    },
+    {
+      "ticker": "HDFCLIFE.NS",
+      "close": 729.6,
+      "ema50": 732.56,
+      "ema200": 735.69,
+      "signal_date": "2026-02-18",
+      "type": "Death Cross \ud83d\udc80"
+    },
+    {
+      "ticker": "MPHASIS.NS",
+      "close": 2435.8,
+      "ema50": 2720.1,
+      "ema200": 2720.41,
+      "signal_date": "2026-02-18",
+      "type": "Death Cross \ud83d\udc80"
+    },
+    {
+      "ticker": "TATACOMM.NS",
+      "close": 1657.6,
+      "ema50": 1690.27,
+      "ema200": 1693.32,
+      "signal_date": "2026-02-18",
+      "type": "Death Cross \ud83d\udc80"
+    },
+    {
+      "ticker": "NBCC.NS",
+      "close": 98.04,
+      "ema50": 105.07,
+      "ema200": 105.41,
+      "signal_date": "2026-02-18",
+      "type": "Death Cross \ud83d\udc80"
+    },
+    {
+      "ticker": "IXIGO.NS",
+      "close": 195.51,
+      "ema50": 227.13,
+      "ema200": 229.98,
+      "signal_date": "2026-02-18",
+      "type": "Death Cross \ud83d\udc80"
+    }
+  ],
+  "breakouts": [],
+  "errors": [
+    "TATAMOTORS.NS",
+    "ZOMATO.NS",
+    "HPCL.NS",
+    "GMRINFRA.NS",
+    "ADANITRANS.NS",
+    "FINOLEX.NS",
+    "MCDOWELL-N.NS",
+    "BARBEQUE.NS",
+    "AMARARAJA.NS",
+    "NARAYANA.NS",
+    "ASTER.NS",
+    "NIPPONLIFE.NS",
+    "MOFSL.NS",
+    "MAHINDCIE.NS",
+    "SPICEJET.NS",
+    "MAZAGON.NS",
+    "GARDENREACH.NS",
+    "HBLPOWER.NS",
+    "GREENKO.NS",
+    "WEBSOL.NS",
+    "GOLDENKA.NS",
+    "INSOLATION.NS",
+    "NIITTECH.NS",
+    "HEXAWARE.NS",
+    "MAKEMYTRIP.NS",
+    "CLEARTRIP.NS",
+    "GMDC.NS",
+    "IPCA.NS",
+    "DIVIS.NS",
+    "BAYER.NS",
+    "TATACHEMICALS.NS",
+    "VINATI.NS",
+    "VARDHMAN.NS",
+    "NITIN.NS",
+    "KAJARIA.NS",
+    "AMBUJACEMENT.NS",
+    "DALMIA.NS",
+    "BIRLACEM.NS",
+    "PRISM.NS",
+    "MANGLAM.NS",
+    "JSPL.NS",
+    "NALCO.NS",
+    "VEDANTA.NS",
+    "BERGER.NS",
+    "AKZONOBEL.NS",
+    "ARMAN.NS",
+    "ASIAMICRO.NS"
+  ],
+  "universe": "nifty500",
+  "index": "sensex"
+}

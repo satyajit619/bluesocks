@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlueSocks — Indian Stock Tracker</title>
+  <meta name="description"
+    content="Real-time Indian stock scanner for EMA 50/200 crossovers and price breakouts on NSE." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">📈</span>
+        <div>
+          <h1 class="brand-title">BlueSocks</h1>
+          <p class="brand-sub">Indian Stock Tracker · NSE</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="last-updated" class="last-updated">—</span>
+
+        <!-- Universe dropdown -->
+        <div class="select-wrap">
+          <label class="select-label">Universe</label>
+          <select id="universe-select" class="styled-select" onchange="onUniverseChange()">
+            <option value="nifty50">Nifty 50</option>
+            <option value="nifty200">Nifty 200</option>
+            <option value="nifty500">Nifty 500</option>
+          </select>
+        </div>
+
+        <!-- Index dropdown -->
+        <div class="select-wrap">
+          <label class="select-label">Index</label>
+          <select id="index-select" class="styled-select">
+            <option value="nifty">NIFTY 50</option>
+            <option value="sensex">SENSEX</option>
+          </select>
+        </div>
+
+        <button class="btn-index" onclick="openIndexChart()" title="View index chart">
+          📊 Index Chart
+        </button>
+
+        <button id="scan-btn" class="btn-scan" onclick="triggerScan()">
+          <span class="btn-icon">⚡</span> Run Scan
+        </button>
+      </div>
+
+    </div>
+    <!-- Progress bar -->
+    <div id="progress-bar-wrap" class="progress-bar-wrap hidden">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+    <div id="scan-msg" class="scan-msg hidden"></div>
+  </header>
+
+  <main class="main">
+    <!-- Summary Cards -->
+    <section class="cards-grid" id="summary-cards">
+      <div class="card card-blue">
+        <div class="card-icon">🔍</div>
+        <div class="card-body">
+          <div class="card-value" id="c-scanned">—</div>
+          <div class="card-label">Stocks Scanned</div>
+        </div>
+      </div>
+      <div class="card card-green">
+        <div class="card-icon">🚀</div>
+        <div class="card-body">
+          <div class="card-value" id="c-breakouts">—</div>
+          <div class="card-label">Breakouts</div>
+        </div>
+      </div>
+      <div class="card card-gold">
+        <div class="card-icon">🟡</div>
+        <div class="card-body">
+          <div class="card-value" id="c-golden">—</div>
+          <div class="card-label">Golden Crosses</div>
+        </div>
+      </div>
+      <div class="card card-red">
+        <div class="card-icon">💀</div>
+        <div class="card-body">
+          <div class="card-value" id="c-death">—</div>
+          <div class="card-label">Death Crosses</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="breakouts" onclick="switchTab('breakouts', this)">🚀 Breakouts</button>
+      <button class="tab" data-tab="golden" onclick="switchTab('golden', this)">🟡 Golden Cross</button>
+      <button class="tab" data-tab="death" onclick="switchTab('death', this)">💀 Death Cross</button>
+    </div>
+
+    <!-- Breakouts Table -->
+    <section id="tab-breakouts" class="tab-panel active">
+      <div class="table-wrap">
+        <table class="stock-table" id="tbl-breakouts">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Close ₹</th>
+              <th>52W High ₹</th>
+              <th>% Above</th>
+              <th>Volume</th>
+              <th>Vol Ratio</th>
+              <th>Signal Date</th>
+              <th>Chart</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-breakouts">
+            <tr>
+              <td colspan="8" class="empty-row">No data yet. Click <strong>Run Scan</strong> to start.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Golden Cross Table -->
+    <section id="tab-golden" class="tab-panel">
+      <div class="table-wrap">
+        <table class="stock-table" id="tbl-golden">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Close ₹</th>
+              <th>EMA 50</th>
+              <th>EMA 200</th>
+              <th>Signal Date</th>
+              <th>Chart</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-golden">
+            <tr>
+              <td colspan="6" class="empty-row">No data yet. Click <strong>Run Scan</strong> to start.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Death Cross Table -->
+    <section id="tab-death" class="tab-panel">
+      <div class="table-wrap">
+        <table class="stock-table" id="tbl-death">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Close ₹</th>
+              <th>EMA 50</th>
+              <th>EMA 200</th>
+              <th>Signal Date</th>
+              <th>Chart</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-death">
+            <tr>
+              <td colspan="6" class="empty-row">No data yet. Click <strong>Run Scan</strong> to start.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chart Modal -->
+  <div id="chart-modal" class="modal hidden" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">Stock Chart</h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div id="chart-container"></div>
+      <div id="chart-loading" class="chart-loading">Loading chart data…</div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+
+</html>
